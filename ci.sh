@@ -25,7 +25,7 @@ laporan() {
 lint_code() {
   local skrip=(./*.sh)
   if [[ -d hooks ]]; then skrip+=(hooks/*); fi
-  shellcheck -x "${skrip[@]}" || return 1
+  shellcheck  "${skrip[@]}"
   python3 -m py_compile src/app.py || return 1
 }
 

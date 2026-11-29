@@ -20,7 +20,7 @@ source "$VENV_DIR/bin/activate"
 
 log_info "[3/5] Memasang dependensi terkunci..."
 pip install --quiet --upgrade pip
-pip install --quiet -r "$APP_DIR/requirement.txt"
+pip install --quiet -r "$APP_DIR/requirements.txt"
 
 log_info "[4/5] Menjalankan aplikasi pada port $PORT..."
 port_is_free "$PORT" || die "port $PORT sudah dipakai proses lain"
