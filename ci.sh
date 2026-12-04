@@ -20,8 +20,7 @@ laporan() {
   printf '%s\n' "${RINGKASAN[@]}"
 }
 
-# PENTING: setiap command di dalam stage diakhiri '|| return 1'.
-# Function dipanggil di dalam 'if', dan di sana set -e TIDAK berlaku.
+# Jalankan setiap tahap dan catat hasilnya.
 lint_code() {
   local skrip=(./*.sh)
   if [[ -d hooks ]]; then skrip+=(hooks/*); fi
@@ -31,19 +30,8 @@ lint_code() {
 
 test_unit() {
   rm -f laporan-test.xml
-
   [[ -d .venv ]] || python3 -m venv .venv || return 1
-
-  .venv/bin/python -m pip install \
-    -r requirements.txt \
-    -r requirements-dev.txt || return 1
-
-  .venv/bin/python -m pytest -v \
-    --junitxml=laporan-test.xml tests || return 1
-}test_unit() {
-  rm -f laporan-test.xml   # tulis komentar dengan kata sendiri
-  [[ -d .venv ]] || python3 -m venv .venv || return 1
-  .venv/bin/pip install -q -r requirements.txt \
+  .venv/bin/python -m pip install -q -r requirements.txt \
     -r requirements-dev.txt || return 1
   .venv/bin/python -m pytest -q --junitxml=laporan-test.xml tests \
     || return 1
