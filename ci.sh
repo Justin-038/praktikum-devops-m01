@@ -30,6 +30,17 @@ lint_code() {
 }
 
 test_unit() {
+  rm -f laporan-test.xml
+
+  [[ -d .venv ]] || python3 -m venv .venv || return 1
+
+  .venv/bin/python -m pip install \
+    -r requirements.txt \
+    -r requirements-dev.txt || return 1
+
+  .venv/bin/python -m pytest -v \
+    --junitxml=laporan-test.xml tests || return 1
+}test_unit() {
   rm -f laporan-test.xml   # tulis komentar dengan kata sendiri
   [[ -d .venv ]] || python3 -m venv .venv || return 1
   .venv/bin/pip install -q -r requirements.txt \
