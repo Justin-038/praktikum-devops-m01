@@ -9,4 +9,6 @@ ringkasan-log.txt
 laporan-test.xml
 htmlcov/
 .coverage
-coverage.xml\n
+coverage.xml\nhtmlcov/
+.coverage
+coverage.xml
